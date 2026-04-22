@@ -28,5 +28,6 @@ export type OrUndefined<T> = T | undefined;
 declare global {
 	interface String {
 		toLowerCase<Case extends string = Lowercase<string>>(): Case;
+		toUpperCase<Case extends string = Uppercase<string>>(): Case;
 	}
 }
