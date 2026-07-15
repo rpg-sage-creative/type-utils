@@ -43,7 +43,9 @@ export function safeIntegerError(args: Args): TypeError | RangeError {
 
 	}
 
-	return typeof(value) === "number"
+	const error = typeof(value) === "number"
 		? rangeError({ argKey, mustBe, value })
 		: typeError({ argKey, mustBe, value });
+	Error.captureStackTrace(error, safeIntegerError);
+	return error;
 }

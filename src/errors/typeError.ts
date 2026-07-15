@@ -30,5 +30,17 @@ export function typeError(args: Args): TypeError {
 
 	const message = `The "${argKey}" argument must be ${mustBe?.trim()}. Received ${received}`;
 
-	return new TypeError(message);
+	const error = new TypeError(message);
+	Error.captureStackTrace(error, typeError);
+	return error;
 }
+
+// export class SageTypeError extends TypeError {
+// 	public constructor(args: Args);
+// 	public constructor(argKey: string, mustBe: string, value: unknown);
+// 	public constructor(argKey: string | Args, mustBe?: string, value?: unknown) {
+// 		super(argsToMessage(argKey, mustBe, value));
+// 		Error.captureStackTrace(this, SageTypeError);
+//     this.name = "SageTypeError";
+// 	}
+// }

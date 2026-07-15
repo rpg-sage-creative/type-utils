@@ -14,5 +14,7 @@ export function typeError(args) {
             : `type ${type} (${value})`;
     }
     const message = `The "${argKey}" argument must be ${mustBe?.trim()}. Received ${received}`;
-    return new TypeError(message);
+    const error = new TypeError(message);
+    Error.captureStackTrace(error, typeError);
+    return error;
 }

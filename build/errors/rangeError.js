@@ -5,5 +5,7 @@ export function rangeError(args) {
         ? `'${value}'`
         : value;
     const message = `The "${argKey}" argument must be ${mustBe.trim()}. Received ${received}`;
-    return new RangeError(message);
+    const error = new RangeError(message);
+    Error.captureStackTrace(error, rangeError);
+    return error;
 }
