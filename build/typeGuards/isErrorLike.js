@@ -10,10 +10,7 @@ function _isErrorLike(err) {
             return true;
         }
         const type = Object.prototype.toString.call(err);
-        if (type === "[object Error]") {
-            return true;
-        }
-        if (type === "[object Object]") {
+        if (type === "[object Error]" || type === "[object Object]") {
             return checkProperties(err);
         }
     }
@@ -22,7 +19,8 @@ function _isErrorLike(err) {
 export function isErrorLike(err, arg) {
     if (_isErrorLike(err)) {
         if (typeof (arg) === "string") {
-            return err.message === arg || err.name === arg;
+            return err.message === arg
+                || err.name === arg;
         }
         if (typeof (arg) === "function") {
             return arg(err);
