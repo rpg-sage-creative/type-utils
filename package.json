@@ -1,6 +1,6 @@
 {
 	"name": "@rpg-sage-creative/type-utils",
-	"version": "1.4.0",
+	"version": "1.5.0",
 	"description": "A collection of TypeScript types, type guard functions, and object manipulation helper functions.",
 	"license": "LGPL-3.0-or-later",
 	"main": "build/index.js",
@@ -19,7 +19,6 @@
 		"typescript": "^7.0.2",
 		"vitest": "^4.1.11"
 	},
-	"dependencies": {},
 	"scripts": {
 		"scrub": "pnpm run '/^scrub::.*/'",
 		"scrub::node_modules": "rm -rf node_modules",
