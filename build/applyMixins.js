@@ -9,10 +9,13 @@ export function applyMixins(ctor, mixins, options = {}) {
     initialPropertyNames.forEach(name => propertyMap.set(name, [getName(ctor)]));
     mixins.forEach(mixin => {
         Object.getOwnPropertyNames(mixin.prototype).forEach(name => {
+            // ignore constructors
             if (name === "constructor") {
                 return;
             }
+            // apply them by default
             let apply = false;
+            // check for conflict of composite
             if (Object.hasOwn(ctor.prototype, name)) {
                 if (resolutionMethod === "none" || (resolutionMethod === "mixin" && initialPropertyNames.includes(name))) {
                     console.error(`error:: Mixin Conflict: Overriding ${getName(ctor)}.${name} with ${getName(mixin)}.${name}`);
@@ -25,15 +28,18 @@ export function applyMixins(ctor, mixins, options = {}) {
             else {
                 apply = true;
             }
+            // apply the property if we still want it
             if (apply) {
                 Object.defineProperty(ctor.prototype, name, Object.getOwnPropertyDescriptor(mixin.prototype, name) ?? Object.create(null));
                 propertyMap.set(name, (propertyMap.get(name) ?? []).concat([getName(mixin)]));
             }
         });
     });
+    // log the updated property map
     if (logPropertyMap === true || (conflicts && logPropertyMap === "conflict")) {
         [...propertyMap].forEach(([key, stack]) => console.debug(`debug:: ${key}: ${stack.join(" -> ")}`));
     }
+    // if we have conflicts and are exiting because of them
     if (conflicts && exitOnConflict) {
         process.exit(1);
     }

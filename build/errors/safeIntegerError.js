@@ -1,5 +1,8 @@
 import { rangeError } from "./rangeError.js";
 import { typeError } from "./typeError.js";
+/**
+ * Creates either a RangeError or TypeError based on the min, max, and value args given.
+ */
 export function safeIntegerError(args) {
     const { argKey, max, min, value } = args;
     const hasMax = typeof (max) === "number";

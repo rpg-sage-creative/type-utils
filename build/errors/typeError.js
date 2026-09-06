@@ -1,3 +1,7 @@
+/**
+ * A reusable TypeError creator.
+ * Ex: throw typeError({ argKey:"count", mustBe:"a number", value });
+ */
 export function typeError(args) {
     const { argKey, mustBe, value } = args;
     let received;
@@ -18,3 +22,12 @@ export function typeError(args) {
     Error.captureStackTrace(error, typeError);
     return error;
 }
+// export class SageTypeError extends TypeError {
+// 	public constructor(args: Args);
+// 	public constructor(argKey: string, mustBe: string, value: unknown);
+// 	public constructor(argKey: string | Args, mustBe?: string, value?: unknown) {
+// 		super(argsToMessage(argKey, mustBe, value));
+// 		Error.captureStackTrace(this, SageTypeError);
+//     this.name = "SageTypeError";
+// 	}
+// }

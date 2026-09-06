@@ -6,6 +6,7 @@ export function omit(object, ...omittedKeys) {
     const keys = Object.keys(object);
     keys.forEach(key => {
         if (!omittedKeys.includes(key)) {
+            // typescript really doesn't like mixing and matching types like this
             out[key] = object[key];
         }
     });

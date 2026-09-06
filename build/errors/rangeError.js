@@ -1,3 +1,7 @@
+/**
+ * A reusable RangeError creator.
+ * Ex: throw rangeError({ argKey:"count", mustBe:"a safe integer greater than 0", value });
+ */
 export function rangeError(args) {
     const { argKey, mustBe, value } = args;
     const type = typeof (value);
